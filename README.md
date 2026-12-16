@@ -1,15 +1,15 @@
-# 博途内嵌助手（TIA Portal Embedded Assistant）
+﻿# 博途内嵌助手（TIA Portal Embedded Assistant）
 
 把 AI 助手直接嵌入 **西门子 TIA Portal V21**：它挂在 TIA 的悬浮面板里，能查官方知识、读当前工程、做工程体检、在工程师确认后改梯形图并编译回滚——不是又一个脱离工程的聊天框。
 
-> 当前版本：**20261216-2230**（2026-12-16 22:30 打包） · Windows / TIA Portal V21  
+> 当前版本：**20261216-2300**（2026-12-16 23:07 打包） · Windows / TIA Portal V21  
 > 本仓库不含任何 API Key；模型地址、密钥和开关请在助手的「设置」里自行填写。
 
 ## 下载
 
-- **最新可安装工程包**：[TiaAssistant-release-20261216-2230.zip](./TiaAssistant-release-20261216-2230.zip)  
+- **最新可安装工程包**：[TiaAssistant-release-20261216-2300.zip](./TiaAssistant-release-20261216-2300.zip)  
   内含 `dist/`（AddIn + PetHost + TiaBridge）、`install.bat` / `uninstall.bat`、5 个 skills、`使用说明.md`、`01-安装与首次运行.md`、`版本与验收.txt`、`SHA256.csv`。
-- **最新源码包**：[TiaAssistant-source-20261216-2230.zip](./TiaAssistant-source-20261216-2230.zip)  
+- **最新源码包**：[TiaAssistant-source-20261216-2300.zip](./TiaAssistant-source-20261216-2300.zip)  
   C# / .NET WPF 工程（`内嵌版/`），已去掉 `bin/obj`、测试用例和签名私钥。
 - 旧的 2020 文件保留在本仓库中作历史版本。安装前请阅读包里的 `01-安装与首次运行.md`；需要 TIA Portal V21，以及 Siemens Openness 权限。
 
@@ -26,6 +26,7 @@
 - **安全边界**：工程授权/写入授权绑定当前目的地；云端出站守卫拦截密钥、源码特征、敏感词；路径等做脱敏；本机数据 DPAPI 加密。
 - **体检报告导出**：完整/快速体检后自动把 Markdown 保存到 `%APPDATA%\TiaAssistant\exports\工程体检报告-*.md`，并回显路径。
 - **身份问答兜底**：问“你是什么模型/是谁”时本机直接回答当前配置的模型名，不让模型乱猜。
+- **自动回落**：托管 Agent 请求失败且本轮尚未输出文字时，自动改用同一组星流工具 API 端点（非记忆模型）重试，并在聊天标注；下一轮仍先试云端。
 
 ## 架构
 
@@ -55,8 +56,8 @@
 ```
 README.md
 architecture.png
-TiaAssistant-release-20261216-2230.zip   # 最新可安装版本
-TiaAssistant-source-20261216-2230.zip    # 最新源码（构建用）
+TiaAssistant-release-20261216-2300.zip   # 最新可安装版本
+TiaAssistant-source-20261216-2300.zip    # 最新源码（构建用）
 TiaAssistant-release-20261216-2020.zip   # 旧版（历史）
 TiaAssistant-source-20261216-2020.zip    # 旧源码（历史）
 ```
@@ -73,3 +74,5 @@ TiaAssistant-source-20261216-2020.zip    # 旧源码（历史）
 ## 第三方
 
 见 `THIRD-PARTY-NOTICES.md`（随发行包）。本项目使用了第三方开源组件，其许可与归属以该文件为准。
+
+
