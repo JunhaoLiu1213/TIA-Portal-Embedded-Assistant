@@ -1,0 +1,27 @@
+# 本地密钥与证书（绝不提交）
+*.pfx
+*.p12
+*.snk
+*.key
+.env
+.env.*
+**/agents.json
+**/ai-config.json
+**/preferences.dat
+**/memory-policy.json
+**/assistant.log
+
+# 构建输出与内部测试素材
+source/**/bin/
+source/**/obj/
+source/dist/
+source/cases/
+source/**/*.user
+source/**/*.suo
+
+# 编辑器 / 系统
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,219 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "list_blocks",
+      "description": "列出当前博途工程里的所有程序块（编号/名称/类型/语言）",
+      "parameters": { "type": "object", "properties": {} }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "find_blocks",
+      "description": "按块名片段、编号（如FC2、DB10）、PLC名、类型或语言搜索。空格分隔多个条件，最多返回12个候选。不要猜测同名目标。",
+      "parameters": {
+        "type": "object",
+        "properties": { "query": { "type": "string", "minLength": 1, "maxLength": 128 } },
+        "required": ["query"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_block",
+      "description": "读取一个块的梯形图结构（网络、触点、线圈、接线、UId）",
+      "parameters": {
+        "type": "object",
+        "properties": { "block": { "type": "string", "description": "精确块名" }, "plc": { "type": "string", "description": "PLC 名称，同名块时必须指定" }, "network": { "type": "integer", "minimum": 1, "description": "从1开始的网络号，省略读取全块" } },
+        "required": ["block"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_block_xml",
+      "description": "读取一个块的原始 SimaticML（内容很大，只在需要精确改结构时使用）",
+      "parameters": {
+        "type": "object",
+        "properties": { "block": { "type": "string", "description": "精确块名" }, "plc": { "type": "string", "description": "PLC 名称，同名块时必须指定" } },
+        "required": ["block"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "read_active_lad",
+      "description": "读取当前在博途中打开的梯形图块的结构（只读，不切换焦点）。无法可靠识别当前块时让用户输入块名。",
+      "parameters": { "type": "object", "properties": { "plc": { "type": "string", "description": "PLC 名称，同名块时必须指定" }, "network": { "type": "integer", "minimum": 1, "description": "从1开始的网络号，省略读取全块" } } }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "describe_db",
+      "description": "只读读取 DB（数据块：GlobalDB/InstanceDB/ArrayDB）的成员摘要：DB 编号与属性（MemoryLayout、AutoNumber 等）、Section 计数、全部成员的名称/类型/初值/Remanence/Accessibility/注释/嵌套路径；不返回冗长 XML，支持 offset/limit 分页（默认 200，最大 500）。用户问某 DB 有哪些变量、类型、初值、保持性、注释、嵌套成员时用本工具；不要从 read_block / read_block_xml 被截断的原始 XML 里猜成员。返回的“本段不是全部”或下一段 offset 提示必须继续翻页，未读完全部前不得声称是全部成员。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "block": { "type": "string", "description": "精确 DB 名称（如 输入变量）；不知道时可先 find_blocks" },
+          "plc": { "type": "string", "description": "PLC 名称，跨 PLC 同名块时必须指定" },
+          "offset": { "type": "integer", "minimum": 0, "description": "从0开始的成员偏移，默认0；按返回的下一段 offset 继续读" },
+          "limit": { "type": "integer", "minimum": 1, "maximum": 500, "description": "本页最多返回成员数，默认200，最大500" }
+        },
+        "required": ["block"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "trace_variable",
+      "description": "只读跨块追踪一个变量：先按 DB 定义定位变量（DB 名/编号、成员类型/初值/注释等），再扫描当前 PLC 的 FC/FB/OB（LAD 按元件引脚判断读/写，SCL 按 := 与 => 判断，STL 等只标未知引用），列出所在块、网络号、UId/引脚、读写角色与访问路径；不写工程、不编译、不需要审批。用户问“某变量在哪里用/谁改写/影响哪些块/跨块追踪/关门延时在哪里出现”时用本工具；变量被多个块使用时也用它，不要只凭记忆回答。variable 可写“DB名.成员路径”（如 输入变量.自动运行信号）或成员名（如 关门延时）；只给成员名且多个 DB 有同名成员、或工程有多个 PLC 时会明确报歧义，此时用 DB.成员 或 plc 限定后重试，不要猜。返回的块、网络、UId/引脚就是证据，回答时必须按返回内容引用；没找到也会明确说明。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "variable": { "type": "string", "minLength": 1, "maxLength": 128, "description": "要追踪的变量：“DB名.成员路径”（如 输入变量.自动运行信号、中间变量.关门延时）或成员名（如 关门延时）。只给成员名可能因多个 DB 同名而报歧义" },
+          "plc": { "type": "string", "description": "PLC 名称；工程有多个 PLC 时必须指定，否则会明确报 PLC_SELECTION_REQUIRED" }
+        },
+        "required": ["variable"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "insert_network",
+      "description": "在块里插入一个新网络。series 元素：contact{symbol,negated} / coil{symbol,coil:coil|set|reset} / parallel{parallel:[...],每个分支也可写 series 做嵌套} / ton|tof{instance,pt} / compare{op:ge|le|eq|ne|gt|lt,symbol,value,type} / call{block,blockType} / ctud{instance,type,value,cu,cd,r,ld,cv} / add|sub|mul|div|mod{in1,in2,out,type} / move{in1,out,type} / convert{in1,out,type,destType} / pcontact|ncontact{symbol,bit}。操作数都是逐级变量名数组（如 [\"DB名\",\"成员\"]）；in1/in2 只写一项纯数字（如 [\"10\"]）表示按 type 取值类型的常量。type 默认 Int。move 的 in1 是源、out 是目标；convert 的 type 是源类型、destType 必填；pcontact/ncontact 的 bit 是 Bool 边沿存储位，不能与 symbol 相同。数学/转换/传送的能流入口是 en，可继续串接后续元件。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "block": { "type": "string", "description": "块名" },
+          "after": { "type": "integer", "description": "插到第几个网络之后；0=最前；省略=末尾" },
+          "network": {
+            "type": "object",
+            "description": "网络描述：{title, comment, series:[...]}",
+            "properties": {
+              "title": { "type": "string" },
+              "comment": { "type": "string" },
+              "series": { "type": "array", "items": { "type": "object", "description": "元素：contact / coil / parallel / ton|tof / compare / call / ctu|ctud / add|sub|mul|div|mod / move / convert / pcontact|ncontact" } }
+            },
+            "required": ["series"]
+          }
+        },
+        "required": ["block", "network"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "patch_block",
+      "description": "修改块里已有的元素：改触点常开常闭、换操作数、删网络。ops 元素例如 {type:'negate',networkIndex:3,uid:'26',negated:true}（UId 只在网络内唯一，必须给 networkIndex） / {type:'set_symbol',networkIndex:3,uid:'26',symbol:['DB','成员']} / {type:'delete_network',index:2}",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "block": { "type": "string", "description": "块名" },
+          "ops": { "type": "array", "description": "操作数组", "items": { "type": "object" } }
+        },
+        "required": ["block", "ops"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write_block_xml",
+      "description": "用一份完整 SimaticML 覆盖块。最灵活也最危险；如果编译不过会自动回滚。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "block": { "type": "string", "description": "块名" },
+          "xml": { "type": "string", "description": "完整的 SimaticML 文档" }
+        },
+        "required": ["block", "xml"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "write_scl_source",
+      "description": "用 TIA 原生 SCL 外部源新建或覆盖一个 SCL FC/FB 块（真正生成 SCL 代码，不是 LAD）。用户明确要 SCL/结构化文本、算法/循环/数学运算、字符串或数组处理，或梯形图难以表达的逻辑时用它；不要用 insert_network 假装写 SCL。source 必须是完整单个块的 SCL 源码（FUNCTION ... END_FUNCTION 或 FUNCTION_BLOCK ... END_FUNCTION_BLOCK），块名必须与 block 完全一致；只支持单个 FC/FB，最多 40000 字符；目标已存在时必须已经是同类型 SCL 块（会先备份旧块，失败自动恢复）；写前有本机确认，写后自动编译并回读。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "block": { "type": "string", "description": "目标块名，必须与 source 中 FUNCTION/FUNCTION_BLOCK 声明的名字完全一致（区分大小写）" },
+          "source": { "type": "string", "description": "完整 SCL 外部源文本：一个块，含 BEGIN 和 END_FUNCTION / END_FUNCTION_BLOCK；UTF-8 文本，不含控制字符，30~40000 字符" },
+          "plc": { "type": "string", "description": "PLC 名称，同名块时必须指定" }
+        },
+        "required": ["block", "source"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "compile",
+      "description": "编译 PLC，返回错误和警告以及网络定位",
+      "parameters": {
+        "type": "object",
+        "properties": { "plc": { "type": "string", "description": "PLC 名称，可省略" } }
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "search_knowledge",
+      "description": "只读查询西门子公开 Openness 知识库，返回带来源的答案。仅用于通用概念、规范、定义、依据类问题；question 绝不包含工程块名、DB 成员、路径、XML 或任何工程数据。",
+      "parameters": {
+        "type": "object",
+        "properties": { "question": { "type": "string", "description": "通用技术问题，最多 600 字符，不含任何工程内容" } },
+        "required": ["question"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "create_block",
+      "description": "新建一个空块",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "description": "新块名" },
+          "language": { "type": "string", "description": "LAD/SCL/FBD/STL，默认 LAD" }
+        },
+        "required": ["name"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "delete_block",
+      "description": "删除一个块",
+      "parameters": {
+        "type": "object",
+        "properties": { "block": { "type": "string", "description": "块名" } },
+        "required": ["block"]
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "revert_block",
+      "description": "把块还原到最近一次备份",
+      "parameters": {
+        "type": "object",
+        "properties": { "block": { "type": "string", "description": "块名" } },
+        "required": ["block"]
+      }
+    }
+  }
+]

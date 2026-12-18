@@ -1,0 +1,104 @@
+{
+  "frame_size": [
+    112,
+    112
+  ],
+  "pivot_px": [
+    50,
+    97
+  ],
+  "origin": "top-left",
+  "order": "row-major",
+  "animations": {
+    "idle": {
+      "label": "待机眨眼",
+      "sheet": "sheets/idle.png",
+      "columns": 5,
+      "count": 40,
+      "frame_ms": 100,
+      "loop": true,
+      "next": null
+    },
+    "think": {
+      "label": "歪头思考",
+      "sheet": "sheets/think.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 80,
+      "loop": true,
+      "next": null
+    },
+    "explain": {
+      "label": "开口讲解",
+      "sheet": "sheets/explain.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 80,
+      "loop": true,
+      "next": null
+    },
+    "work": {
+      "label": "扫描检查",
+      "sheet": "sheets/work.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 80,
+      "loop": true,
+      "next": null
+    },
+    "error": {
+      "label": "错误提醒",
+      "sheet": "sheets/error.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 80,
+      "loop": true,
+      "next": null
+    },
+    "success": {
+      "label": "成功庆祝",
+      "sheet": "sheets/success.png",
+      "columns": 5,
+      "count": 20,
+      "frame_ms": 80,
+      "loop": false,
+      "next": "idle"
+    },
+    "sleep": {
+      "label": "蜷身打盹",
+      "sheet": "sheets/sleep.png",
+      "columns": 5,
+      "count": 40,
+      "frame_ms": 100,
+      "loop": true,
+      "next": null
+    },
+    "wave": {
+      "label": "挥手招呼",
+      "sheet": "sheets/wave.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 80,
+      "loop": true,
+      "next": null
+    },
+    "walk": {
+      "label": "轻快行走",
+      "sheet": "sheets/walk.png",
+      "columns": 5,
+      "count": 20,
+      "frame_ms": 50,
+      "loop": true,
+      "next": null
+    },
+    "click": {
+      "label": "点击弹跳",
+      "sheet": "sheets/click.png",
+      "columns": 5,
+      "count": 16,
+      "frame_ms": 50,
+      "loop": false,
+      "next": "idle"
+    }
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 1,
+  "frameSize": {
+    "width": 256,
+    "height": 256
+  },
+  "pivot": {
+    "x": 128,
+    "y": 232
+  },
+  "atlas": "atlas/pet-sprites.png",
+  "states": [
+    {
+      "id": "idle",
+      "name": "待机",
+      "pose": "poses/idle.png",
+      "loop": true,
+      "next": null,
+      "frames": [
+        {
+          "file": "frames/idle/01.png",
+          "durationMs": 2200,
+          "description": "半睁眼坐着，双手放在腿上",
+          "atlas": {
+            "x": 0,
+            "y": 0,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/idle/02.png",
+          "durationMs": 80,
+          "description": "上眼睑下落",
+          "atlas": {
+            "x": 256,
+            "y": 0,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/idle/03.png",
+          "durationMs": 100,
+          "description": "闭眼眨一下",
+          "atlas": {
+            "x": 512,
+            "y": 0,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/idle/04.png",
+          "durationMs": 80,
+          "description": "上眼睑回升，接回首帧",
+          "atlas": {
+            "x": 768,
+            "y": 0,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "think",
+      "name": "思考",
+      "pose": "poses/think.png",
+      "loop": true,
+      "next": null,
+      "frames": [
+        {
+          "file": "frames/think/01.png",
+          "durationMs": 500,
+          "description": "手指碰脸颊，歪头",
+          "atlas": {
+            "x": 0,
+            "y": 256,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/think/02.png",
+          "durationMs": 230,
+          "description": "视线开始往上",
+          "atlas": {
+            "x": 256,
+            "y": 256,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/think/03.png",
+          "durationMs": 620,
+          "description": "保持向上看的姿势",
+          "atlas": {
+            "x": 512,
+            "y": 256,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/think/04.png",
+          "durationMs": 260,
+          "description": "视线回落，接回首帧",
+          "atlas": {
+            "x": 768,
+            "y": 256,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "explain",
+      "name": "讲解",
+      "pose": "poses/explain.png",
+      "loop": true,
+      "next": null,
+      "frames": [
+        {
+          "file": "frames/explain/01.png",
+          "durationMs": 180,
+          "description": "手贴近胸口",
+          "atlas": {
+            "x": 0,
+            "y": 512,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/explain/02.png",
+          "durationMs": 150,
+          "description": "手掌向外打开",
+          "atlas": {
+            "x": 256,
+            "y": 512,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/explain/03.png",
+          "durationMs": 260,
+          "description": "伸手讲解，嘴张开",
+          "atlas": {
+            "x": 512,
+            "y": 512,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/explain/04.png",
+          "durationMs": 150,
+          "description": "手回收，嘴微张",
+          "atlas": {
+            "x": 768,
+            "y": 512,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "check",
+      "name": "检查程序",
+      "pose": "poses/check.png",
+      "loop": true,
+      "next": null,
+      "frames": [
+        {
+          "file": "frames/check/01.png",
+          "durationMs": 380,
+          "description": "捧住检查板，视线落在一侧",
+          "atlas": {
+            "x": 0,
+            "y": 768,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/check/02.png",
+          "durationMs": 180,
+          "description": "视线往中间移",
+          "atlas": {
+            "x": 256,
+            "y": 768,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/check/03.png",
+          "durationMs": 400,
+          "description": "换一侧检查，头略偏",
+          "atlas": {
+            "x": 512,
+            "y": 768,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/check/04.png",
+          "durationMs": 220,
+          "description": "视线移回中间",
+          "atlas": {
+            "x": 768,
+            "y": 768,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "error",
+      "name": "发现错误",
+      "pose": "poses/error.png",
+      "loop": false,
+      "next": "idle",
+      "frames": [
+        {
+          "file": "frames/error/01.png",
+          "durationMs": 180,
+          "description": "双手放低，表情平静",
+          "atlas": {
+            "x": 0,
+            "y": 1024,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/error/02.png",
+          "durationMs": 140,
+          "description": "吃惊睁眼，双手抬起",
+          "atlas": {
+            "x": 256,
+            "y": 1024,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/error/03.png",
+          "durationMs": 520,
+          "description": "手收在胸前，耳朵放低",
+          "atlas": {
+            "x": 512,
+            "y": 1024,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/error/04.png",
+          "durationMs": 360,
+          "description": "惊讶缓和，手略微放低",
+          "atlas": {
+            "x": 768,
+            "y": 1024,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "success",
+      "name": "成功庆祝",
+      "pose": "poses/success.png",
+      "loop": false,
+      "next": "idle",
+      "frames": [
+        {
+          "file": "frames/success/01.png",
+          "durationMs": 150,
+          "description": "下蹲蓄力",
+          "atlas": {
+            "x": 0,
+            "y": 1280,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/success/02.png",
+          "durationMs": 220,
+          "description": "举手跳起到最高点",
+          "atlas": {
+            "x": 256,
+            "y": 1280,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/success/03.png",
+          "durationMs": 180,
+          "description": "回落，手臂放低",
+          "atlas": {
+            "x": 512,
+            "y": 1280,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/success/04.png",
+          "durationMs": 320,
+          "description": "落地，露出笑容",
+          "atlas": {
+            "x": 768,
+            "y": 1280,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "sleep",
+      "name": "睡眠",
+      "pose": "poses/sleep.png",
+      "loop": true,
+      "next": null,
+      "frames": [
+        {
+          "file": "frames/sleep/01.png",
+          "durationMs": 440,
+          "description": "侧躺闭眼",
+          "atlas": {
+            "x": 0,
+            "y": 1536,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/sleep/02.png",
+          "durationMs": 370,
+          "description": "吸气，肩部略抬",
+          "atlas": {
+            "x": 256,
+            "y": 1536,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/sleep/03.png",
+          "durationMs": 460,
+          "description": "吸气到顶，短暂停留",
+          "atlas": {
+            "x": 512,
+            "y": 1536,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/sleep/04.png",
+          "durationMs": 370,
+          "description": "呼气，肩部回落",
+          "atlas": {
+            "x": 768,
+            "y": 1536,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "wave",
+      "name": "挥手",
+      "pose": "poses/wave.png",
+      "loop": false,
+      "next": "idle",
+      "frames": [
+        {
+          "file": "frames/wave/01.png",
+          "durationMs": 160,
+          "description": "站立准备挥手",
+          "atlas": {
+            "x": 0,
+            "y": 1792,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/wave/02.png",
+          "durationMs": 150,
+          "description": "抬手到脸侧",
+          "atlas": {
+            "x": 256,
+            "y": 1792,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/wave/03.png",
+          "durationMs": 180,
+          "description": "手掌向外摆",
+          "atlas": {
+            "x": 512,
+            "y": 1792,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/wave/04.png",
+          "durationMs": 150,
+          "description": "手掌往里收，接回待机",
+          "atlas": {
+            "x": 768,
+            "y": 1792,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "name": "行走",
+      "pose": "poses/walk.png",
+      "loop": true,
+      "next": null,
+      "frames": [
+        {
+          "file": "frames/walk/01.png",
+          "durationMs": 145,
+          "description": "面向右侧，迈出第一步",
+          "atlas": {
+            "x": 0,
+            "y": 2048,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/walk/02.png",
+          "durationMs": 125,
+          "description": "双脚从身体下方交替经过",
+          "atlas": {
+            "x": 256,
+            "y": 2048,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/walk/03.png",
+          "durationMs": 145,
+          "description": "换另一只脚迈步",
+          "atlas": {
+            "x": 512,
+            "y": 2048,
+            "width": 256,
+            "height": 256
+          }
+        },
+        {
+          "file": "frames/walk/04.png",
+          "durationMs": 125,
+          "description": "双脚再次经过身体下方，接回首帧",
+          "atlas": {
+            "x": 768,
+            "y": 2048,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ]
+    }
+  ]
+}

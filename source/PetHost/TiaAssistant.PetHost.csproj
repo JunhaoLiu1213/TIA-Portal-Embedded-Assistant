@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>TiaAssistant.PetHost</AssemblyName>
+    <RootNamespace>TiaAssistant.AddIn</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>0.1.0</Version>
+    <Company>HmContest</Company>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="UIAutomationClient" />
+    <Reference Include="UIAutomationTypes" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Assets\**\*.png" />
+    <None Remove="Assets\**\*.wav" />
+    <!-- MiMo 娘皮肤（Assets\MiMo\animations.json + sheets\*.png）沿用上面的 Assets\** 通配，
+         以 WPF Resource 编入 TiaAssistant.PetHost.g.resources，由 pack URI 加载；无需单独列文件。 -->
+    <Resource Include="Assets\**\*.png" />
+    <Resource Include="Assets\**\*.wav" />
+    <None Remove="Assets\**\*.json" />
+    <Resource Include="Assets\**\*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="tools.json" />
+    <EmbeddedResource Include="knowledge.json" />
+    <EmbeddedResource Include="..\skills\engineering-checkup\SKILL.md" LogicalName="TiaAssistant.AddIn.engineering-checkup.SKILL.md" />
+    <EmbeddedResource Include="..\skills\quick-checkup\SKILL.md" LogicalName="TiaAssistant.AddIn.quick-checkup.SKILL.md" />
+    <EmbeddedResource Include="..\skills\ladder-analysis\SKILL.md" LogicalName="TiaAssistant.AddIn.ladder-analysis.SKILL.md" />
+    <EmbeddedResource Include="..\skills\fault-diagnosis\SKILL.md" LogicalName="TiaAssistant.AddIn.fault-diagnosis.SKILL.md" />
+    <EmbeddedResource Include="..\skills\auto-programming\SKILL.md" LogicalName="TiaAssistant.AddIn.auto-programming.SKILL.md" />
+  </ItemGroup>
+<ItemGroup><Reference Include="System.Security"/></ItemGroup>
+</Project>

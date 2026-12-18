@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>false</UseWPF>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>TiaAssistant.AddIn</AssemblyName>
+    <RootNamespace>TiaAssistant.AddIn</RootNamespace>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <Version>0.1.0</Version>
+    <Company>HmContest</Company>
+    <Product>博途 PLC 学习助手</Product>
+    <!-- 博途安装目录：换机器时用 -p:TiaPortalRoot="C:\Program Files\Siemens\Automation\Portal V21" 覆盖 -->
+    <TiaPortalRoot Condition="'$(TiaPortalRoot)' == ''">D:\TIA-V21\Portal V21</TiaPortalRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Siemens.Engineering.AddIn.Base">
+      <HintPath>$(TiaPortalRoot)\PublicAPI\V21\net48\Siemens.Engineering.AddIn.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Siemens.Engineering.Base">
+      <HintPath>$(TiaPortalRoot)\PublicAPI\V21\net48\Siemens.Engineering.Base.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Siemens.Engineering.Step7">
+      <HintPath>$(TiaPortalRoot)\PublicAPI\V21\net48\Siemens.Engineering.Step7.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="PetHost\**" />
+    <Compile Remove="TiaBridge\**" />
+    <Page Remove="PetHost\**" />
+    <Page Remove="TiaBridge\**" />
+    <ApplicationDefinition Remove="PetHost\**" />
+    <ApplicationDefinition Remove="TiaBridge\**" />
+    <None Remove="PetHost\**" />
+    <None Remove="TiaBridge\**" />
+    <Resource Remove="PetHost\**" />
+    <Resource Remove="TiaBridge\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="versions\**" />
+    <Page Remove="versions\**" />
+    <ApplicationDefinition Remove="versions\**" />
+    <None Remove="versions\**" />
+    <Resource Remove="versions\**" />
+  </ItemGroup>
+</Project>

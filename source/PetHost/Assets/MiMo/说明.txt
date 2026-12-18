@@ -1,0 +1,1 @@
+MiMo v2 透明动画。替换 PetHost/Assets/MiMo 下 animations.json 与整个 sheets 目录，保留授权文件，重新构建宿主。224x224，40ms，5列，按count裁剪。已修正眨眼，重采样与动作过渡。原同人设计 甶丶 Pixiv 72492206，非官方改绘，CC BY-NC-SA 4.0。

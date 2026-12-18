@@ -1,0 +1,29 @@
+[
+  {
+    "id": "lad-diagnostics",
+    "title": "梯形图网络常见导通问题检查",
+    "source": "本机诊断规则（内嵌版）",
+    "version": "TIA Portal V21 / 2026-12-14",
+    "chapter": "LadDiagnostics.cs",
+    "tags": ["梯形图", "网络", "导通", "线圈", "触点", "重复", "常开", "常闭", "置位", "复位", "混用", "矛盾"],
+    "content": "读取梯形图时，优先检查：同一简单变量被多个普通线圈重复写入；同一变量普通线圈与置位/复位混用；相邻网络的矛盾触点。诊断为核查提示，不能直接断言故障。复杂索引、间接寻址和未能解析的分支仍需看原图；partial=true 时不得声称完整重建了所有连接。"
+  },
+  {
+    "id": "openness-current-block",
+    "title": "读取当前块与网络的安全边界",
+    "source": "项目实机记录（内嵌版）",
+    "version": "TIA Portal V21 / 2026-12-14",
+    "chapter": "ActiveLadResolver / 当前块实测",
+    "tags": ["当前块", "当前梯形图", "活动块", "网络", "网络号", "读取", "识别", "目标块"],
+    "content": "当前块识别走只读 UI Automation，不激活窗口、不切换焦点。识别慢或无法确定时必须请用户输入块名，不能默认读取第一个块；网络号不能自动定位时必须请用户指定，不猜测首个可见网络。读取失败与 AI 分析失败要分开说明，并保留本地结构分析结果。"
+  },
+  {
+    "id": "simatic-sd-network",
+    "title": "SIMATIC SD 网络插入规则",
+    "source": "siemens/tia-portal-ai-extensions · simatic-sd/SKILL.md",
+    "version": "V21",
+    "chapter": "SD Format & Network Insertion",
+    "tags": ["s7dcl", "s7res", "SD", "NETWORK", "S7_Language", "ExportAsDocuments", "ImportFromDocuments", "网络插入", "导入", "导出"],
+    "content": "V21 块可以用 ExportAsDocuments 导出为 .s7dcl+.s7res，再用 Blocks.ImportFromDocuments 导入。S7_Language pragma 必须同它的 NETWORK 一起移动；不要剥掉 RUNG 内部的 S7_Templates pragma；.s7res 要与 .s7dcl 同目录；SCL 需要显式指定语言。插入后应重新读取并核对块和网络位置。"
+  }
+]

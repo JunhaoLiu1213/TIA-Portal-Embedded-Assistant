@@ -1,0 +1,104 @@
+{
+  "frame_size": [
+    224,
+    224
+  ],
+  "pivot_px": [
+    112,
+    204
+  ],
+  "origin": "top-left",
+  "order": "row-major",
+  "animations": {
+    "idle": {
+      "label": "待机",
+      "sheet": "sheets/idle.png",
+      "columns": 5,
+      "count": 60,
+      "frame_ms": 40,
+      "loop": true,
+      "next": null
+    },
+    "think": {
+      "label": "思考",
+      "sheet": "sheets/think.png",
+      "columns": 5,
+      "count": 40,
+      "frame_ms": 40,
+      "loop": true,
+      "next": null
+    },
+    "explain": {
+      "label": "讲解",
+      "sheet": "sheets/explain.png",
+      "columns": 5,
+      "count": 30,
+      "frame_ms": 40,
+      "loop": true,
+      "next": null
+    },
+    "work": {
+      "label": "检查",
+      "sheet": "sheets/work.png",
+      "columns": 5,
+      "count": 30,
+      "frame_ms": 40,
+      "loop": true,
+      "next": null
+    },
+    "error": {
+      "label": "报错",
+      "sheet": "sheets/error.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 40,
+      "loop": false,
+      "next": "idle"
+    },
+    "success": {
+      "label": "庆祝",
+      "sheet": "sheets/success.png",
+      "columns": 5,
+      "count": 30,
+      "frame_ms": 40,
+      "loop": false,
+      "next": "idle"
+    },
+    "sleep": {
+      "label": "睡眠",
+      "sheet": "sheets/sleep.png",
+      "columns": 5,
+      "count": 60,
+      "frame_ms": 40,
+      "loop": true,
+      "next": null
+    },
+    "wave": {
+      "label": "挥手",
+      "sheet": "sheets/wave.png",
+      "columns": 5,
+      "count": 30,
+      "frame_ms": 40,
+      "loop": false,
+      "next": "idle"
+    },
+    "walk": {
+      "label": "行走",
+      "sheet": "sheets/walk.png",
+      "columns": 5,
+      "count": 25,
+      "frame_ms": 40,
+      "loop": true,
+      "next": null
+    },
+    "click": {
+      "label": "点击",
+      "sheet": "sheets/click.png",
+      "columns": 5,
+      "count": 20,
+      "frame_ms": 40,
+      "loop": false,
+      "next": "idle"
+    }
+  }
+}
